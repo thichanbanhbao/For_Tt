@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Triết Học Mác - Lênin | Quiz App</title>
+    <meta name="description" content="Ứng dụng trắc nghiệm ôn tập triết học Mác - Lênin với đầy đủ câu hỏi, giao diện hiện đại và tính năng ngẫu nhiên.">
+    <link rel="stylesheet" href="quiz.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="quiz-header">
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <h1>Triết Học Quiz</h1>
+            </div>
+            <div class="progress-container">
+                <div class="progress-text">
+                    Câu hỏi <span id="current-question-num">1</span>/<span id="total-questions">0</span>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="quiz-section" class="quiz-card glass">
+            <div id="question-container" class="question-container">
+                <h2 id="question-text" class="question-text">Đang tải câu hỏi...</h2>
+            </div>
+            <div id="options-container" class="options-container">
+                <!-- Options will be injected here -->
+            </div>
+            <div class="quiz-footer">
+                <div id="feedback-message" class="feedback-message"></div>
+                <div class="score-display">
+                    Điểm: <span id="current-score">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-card glass hidden">
+            <div class="result-icon">🏆</div>
+            <h2>Hoàn Thành!</h2>
+            <div class="final-score-container">
+                <div class="final-score-label">Kết quả của bạn</div>
+                <div class="final-score-value"><span id="final-score">0</span>/<span id="final-total">0</span></div>
+            </div>
+            <p id="result-message" class="result-message">Chúc mừng bạn đã hoàn thành bài ôn tập!</p>
+            <button id="restart-btn" class="primary-btn">Làm Lại Từ Đầu</button>
+        </section>
+    </main>
+
+    <script src="quiz_data.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

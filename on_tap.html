@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ôn tập tư tưởng Hồ Chí Minh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .question-container {
+            background-color: #fff;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .question {
+            font-weight: bold;
+        }
+        .answer {
+            margin-left: 20px;
+        }
+        .btn {
+            margin-top: 10px;
+            padding: 6px 12px;
+            background-color: #007BFF;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ôn tập Tư tưởng Hồ Chí Minh</h1>
+
+    <div id="quiz-container"></div>
+
+    <script>
+        const questions = [
+  {
+    "question": "Một số cán bộ, đảng viên lơ là việc nghiên cứu lý luận, xem nhẹ việc học tập chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh là biểu hiện của:",
+    "options": [
+      "suy thoái về chính trị.",
+      "suy thoái về đạo đức, lối sống.",
+      "suy thoái về tính chiến đấu.",
+      "suy thoái về tư tưởng."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Nội dung nào dưới đây không phải là nguyên tắc hoạt động của Đảng Cộng sản Việt Nam theo quan điểm Hồ Chí Minh?",
+    "options": [
+      "Đoàn kết quốc tế.",
+      "Phải liên hệ mật thiết với nhân dân.",
+      "Đoàn kết, thống nhất trong Đảng.",
+      "Chống ba hoa, tư túng."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Hồ Chí Minh căn dặn các đồng chí từ Trung ương đến các chi bộ cần phải giữ gìn điều gì của Đảng như giữ gìn con ngươi của mắt mình ?",
+    "options": [
+      "Sự đoàn kết, nhất trí trong Đảng.",
+      "Tự phê bình và phê bình",
+      "Kỷ luật nghiêm minh, tự giác.",
+      "Mối liên hệ mật thiết với nhân dân."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Điểm giống nhau trong quan điểm Hồ Chí Minh và chủ nghĩa Mác – Lênin khi nhìn nhận về con người là gì ?",
+    "options": [
+      "Con người là chỉnh thể thống nhất giữa mặt sinh học và mặt xã hội.",
+      "Trong mỗi con người đều có tính xấu và tính tốt.",
+      "Là con người cụ thể lịch sử gắn với giai cấp, giới tính.",
+      "Con người là thể thống nhất giữa trí lực và thể lực."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Theo Hồ Chí Minh, việc ấp ủ, dung túng, che chở cho nạn tham ô, lãng phí là biểu hiện của căn bệnh nào ?",
+    "options": [
+      "Bệnh quan liêu.",
+      "Bệnh chủ quan.",
+      "Bệnh xa quần chúng.",
+      "Bệnh hình thức."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Sự thất bại của các phong trào yêu nước chống thực dân pháp vào cuối thế kỷ XIX, đầu thế kỷ XX nói lên điều gì?",
+    "options": [
+      "Khẳng định sự lựa chọn của Hồ Chí Minh.",
+      "Thử thách của dân tộc.",
+      "Sự khủng hoảng, bế tắc về giai cấp lãnh đạo và đường lối cách mạng của dân tộc",
+      "Sự thay đổi lực lượng đấu tranh chống xâm lược của chủ nghĩa thực dân chưa thật sự chín muồi."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Nguyễn Ái Quốc đã rút ra kết luận gì sau sự kiện Yêu sách tám điểm của nhân dân An Nam ?",
+    "options": [
+      "Ở Pháp cũng có những người tốt",
+      "Bọn thực dân ở đâu cũng là kẻ bóc lột, là kẻ thù của nhân dân lao động",
+      "Muốn được giải phóng, các dân tộc chỉ có thể trông cậy vào nhân dân các nước tiến bộ",
+      "Chủ nghĩa Uynxơn chỉ là một trò bịp bợm lớn"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Hồ Chí Minh yêu cầu cán bộ, đảng viên: Nếu gặp khi lợi ích chung của Đảng mâu thuẫn với lợi ích riêng của cá nhân, thì:",
+    "options": [
+      "Phải bày tỏ quan điểm cá nhân với chủ trương của Đảng.",
+      "Phải đấu tranh để hài hòa giữa lợi ích cá nhân với lợi ích của Đảng.",
+      "Phải kiên quyết hy sinh lợi ích của cá nhân cho lợi ích của Đảng.",
+      "Phải kiên quyết làm sao lợi ích cá nhân đi đôi với lợi ích của Đảng."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Sự kiện nào có ý nghĩa mở ra thời đại mới – thời đại quá độ từ chủ nghĩa tư bản lên chủ nghĩa xã hội trên phạm vi toàn thế giới?",
+    "options": [
+      "Sự ra đời của Quốc tế cộng sản.",
+      "Sự thành công của Cách mạng Tháng Mười Nga.",
+      "Chủ nghĩa tư bản chuyển từ giai đoạn tự do cạnh tranh sang độc quyền.",
+      "Sự ra đời của chủ nghĩa Mác – Lênin."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Cách mạng Pháp và cách mạng Mỹ mà Hồ Chí Minh đã khảo sát trong quá trình tìm đường cứu nước là thuộc kiểu cách mạng xã hội nào?",
+    "options": [
+      "Cách mạng tiền tư bản chủ nghĩa.",
+      "Cách mạng xã hội chủ nghĩa.",
+      "Cách mạng tư sản.",
+      "Cách mạng cộng sản chủ nghĩa."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Theo quan điểm Hồ Chí Minh, động lực thúc đẩy sự phát triển của khoa học - kỹ thuật là do:",
+    "options": [
+      "sự cạnh tranh của các tổ chức trong xã hội.",
+      "sự phát triển của sản xuất vật chất",
+      "sự phát triển của khoa học cơ bản, khoa học lõi.",
+      "sự phát triển của quan hệ sản xuất và sự kích thích của các chính sách."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Nhận định nào phản ánh giá trị, ý nghĩa, sức hấp dẫn và sức sống lâu bền của tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Tư tưởng Hồ Chí Minh là tài sản tinh thần vô cùng to lớn và quý giá của Đảng và dân tộc.",
+      "Tư tưởng Hồ Chí Minh là sự kế thừa và phát triển các giá trị truyền thống dân tộc, tiếp thu tinh hoa văn hóa nhân loại.",
+      "Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng sáng tạo chủ nghĩa Mác - Lênin vào điều kiện cụ thể nước ta.",
+      "Tư tưởng Hồ Chí Minh là hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Môn học Tư tưởng Hồ Chí Minh có ý nghĩa “Nâng cao năng lực tư duy lý luận và phương pháp công tác” đối với sinh viên, vì:",
+    "options": [
+      "Tư tưởng Hồ Chí Minh góp phần giáo dục đạo đức, tư cách, phẩm chất cách mạng.",
+      "Tư tưởng Hồ Chí Minh góp phần nâng cao lòng tự hào về Đảng Cộng sản Việt Nam.",
+      "Tư tưởng Hồ Chí Minh giúp cho con người sống có đạo lý, biết yêu cái tốt, ghét cái xấu.",
+      "Tư tưởng Hồ Chí Minh bồi dưỡng, củng cố cho sinh viên, thanh niên lập trường, quan điểm cách mạng; kiên định con đường mục tiêu độc lập dân tộc và chủ nghĩa xã hội."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Một trong những điều kiện để kiểm soát quyền lực nhà nước theo Hồ Chí Minh là:",
+    "options": [
+      "người đứng đầu các cơ quan phải chịu trách nhiệm.",
+      "có cơ quan chuyên trách.",
+      "có sự tham gia của nhân dân.",
+      "việc kiểm soát phải có hệ thống."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Hãy chỉ ra con đường cách mạng vô sản ở Việt Nam và các nước thuộc địa mà Hồ Chí Minh xác định ?",
+    "options": [
+      "Giải phóng dân tộc - giải phóng xã hội - giải phóng giai cấp - giải phóng con người.",
+      "Giải phóng dân tộc - giải phóng giai cấp - giải phóng xã hội - giải phóng con người.",
+      "Giải phóng giai cấp - giải phóng dân tộc - giải phóng xã hội - giải phóng con người.",
+      "Giải phóng giai cấp - giải phóng xã hội - giải phóng dân tộc - giải phóng con người."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Tư tưởng nào của Nho giáo được Hồ Chí Minh kế thừa, đồng thời cần được phát huy trong xã hội ngày nay?",
+    "options": [
+      "Bình đẳng, không phân biệt đẳng cấp",
+      "Ước vọng một xã hội bình trị, hòa mục, hòa đồng",
+      "Sống có đạo đức, trong sạch, giản dị, chăm làm việc thiện",
+      "Đề cao lao động chân tay, chống lười biếng"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Sinh viên tích cực học tập chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh là góp phần phòng, chống biểu hiện nào?",
+    "options": [
+      "suy thoái về tư tưởng.",
+      "suy thoái về tính chiến đấu.",
+      "suy thoái về chính trị.",
+      "suy thoái về đạo đức, lối sống."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Theo quan điểm Hồ Chí Minh, một trong những động lực hàng đầu của chủ nghĩa xã hội là gì ?",
+    "options": [
+      "Nội lực và ngoại lực.",
+      "Dân chủ của dân.",
+      "Động lực cả trong quá khứ, hiện tại và tương lai.",
+      "Vật chất và tinh thần."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Quán triệt quan điểm Hồ Chí Minh và thực hiện thắng lợi sự nghiệp đổi mới đất nước, Đảng ta xác định nhiệm vụ then chốt hiện nay là gì ?",
+    "options": [
+      "Phát triển kinh tế.",
+      "Đại đoàn kết dân tộc.",
+      "Xây dựng Đảng.",
+      "Xây dựng nền văn hóa."
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Đâu là nhận thức đúng về danh hiệu mà UNESCO tôn vinh Hồ Chí Minh năm 1987?",
+    "options": [
+      "Hồ Chí Minh là anh hùng giải phóng dân tộc, nhà văn hoá kiệt xuất Việt Nam.",
+      "Hồ Chí Minh, người anh hùng dân tộc vĩ đại.",
+      "Hồ Chí Minh là vị cha già kính yêu của dân tộc.",
+      "Hồ Chí Minh, nhà tư tưởng lỗi lạc, lãnh tụ của giai cấp vô sản thế giới."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Ba học thuyết lớn, là kết tinh văn hóa, tư tưởng phương Đông được Hồ Chí Minh tiếp thu, kế thừa trong tư tưởng của mình là:",
+    "options": [
+      "Nho giáo, Phật giáo, Hồi giáo.",
+      "Nho giáo, Phật giáo, Thiên Chúa giáo.",
+      "Phật giáo, Lão giáo, Chủ nghĩa Tam dân.",
+      "Nho giáo, Phật giáo, Lão giáo."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Theo Hồ Chí Minh, sự khác biệt căn bản giữa xã hội xã hội chủ nghĩa với xã hội cộng sản chủ nghĩa là gì ?",
+    "options": [
+      "Chủ nghĩa xã hội vẫn còn chút ít vết tích xã hội cũ.",
+      "Chủ nghĩa xã hội là gian đoạn đầu của chủ nghĩa cộng sản.",
+      "Chủ nghĩa xã hội là xã hội không còn giai cấp.",
+      "Chủ nghĩa xã hội là cơ sở của chủ nghĩa cộng sản."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Tư tưởng nào của Phật giáo được Hồ Chí Minh kế thừa, đồng thời cần được phát huy trong xã hội ngày nay?",
+    "options": [
+      "Vị tha, từ bi bác ái, cứu khổ cứu nạn",
+      "Nhập thế, hành đạo, giúp đời",
+      "Triết lý nhân sinh",
+      "Ước vọng một xã hội bình trị, hòa mục, hòa đồng"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Theo quan điểm Hồ Chí Minh, trong mối quan hệ với độc lập dân tộc, chủ nghĩa xã hội có vai trò, ý nghĩa như thế nào ?",
+    "options": [
+      "Là xu thế của độc lập dân tộc của tất cả các nước trên thế giới.",
+      "Là điều kiện để bảo đảm nền độc lập dân tộc vững chắc.",
+      "Là kết quả phát triển tất yếu của độc lập dân tộc.",
+      "Là thước đo, là kết quả của độc lập dân tộc."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Truyền thống tốt đẹp nào của dân tộc Việt Nam cần được phát huy qua phát biểu sau của Hồ Chí Minh: “Tôi thấy phải ra nước ngoài xem cho rõ. Sau khi xem xét họ làm sao, tôi sẽ trở về giúp đồng bào tôi”.",
+    "options": [
+      "Cần cù",
+      "Nhân nghĩa",
+      "Đoàn kết",
+      "Yêu nước"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Để có lựa chọn con đường cứu nước đúng đắn, Hồ Chí Minh đã nghiên cứu các cuộc cách mạng tiêu biểu nào trên thế giới ?",
+    "options": [
+      "Cách mạng Anh (1688), cách mạng Mỹ (1776) và cách mạng Pháp (1789).",
+      "Cách mạng Hà Lan (1648), cách mạng Anh (1688) và cách mạng Tháng Mười Nga (1917).",
+      "Cách mạng Hà Lan (1648), cách mạng Mỹ (1776) và cách mạng Pháp (1789).",
+      "Cách mạng Mỹ (1776), cách mạng Pháp (1789) và cách mạng tháng Mười Nga (1917)."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Một trong những giải pháp để phòng, chống suy thoái về tư tưởng trong thế hệ trẻ hiện nay là:",
+    "options": [
+      "Học tập, nghiên cứu chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh.",
+      "Học tập và làm theo tấm gương đạo đức, phong cách Hồ Chí Minh.",
+      "Tuân thủ Hiến pháp và pháp luật.",
+      "Tư dưỡng, rèn luyện đạo đức, lối sống."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Sức mạnh của cách mạng giải phóng dân tộc Việt Nam trong tư tưởng Hồ Chí Minh là:",
+    "options": [
+      "Sức mạnh của giai cấp vô sản, cách mạng vô sản và Đảng Cộng sản.",
+      "Sức mạnh liên minh chiến đấu giữa lao động ở các thuộc địa và lao động thuộc địa với vô sản chính quốc.",
+      "Sức mạnh của ba dòng thác cách mạng và tiến bộ khoa học công nghệ.",
+      "Sức mạnh của khối đại đoàn kết toàn dân."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Hoạt động thay mặt những người Việt Nam yêu nước ở Pháp, lấy tên là Nguyễn Ái Quốc, gửi Yêu sách của nhân dân An Nam tới Hội nghị Vécxây (18/6/1919) có ý nghĩa:",
+    "options": [
+      "xác định đúng bản chất, thủ đoạn, tội ác của chủ nghĩa thực dân",
+      "xác định tình cảnh nhân dân các nước thuộc địa",
+      "là bước nhận thức mới về quyền tự do, dân chủ của nhân dân",
+      "xác định rõ phương hướng đấu tranh giải phóng dân tộc Việt Nam"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "Nhận định nào phản ánh bản chất cách mạng, khoa học và nội dung tư tưởng Hồ Chí Minh ?",
+    "options": [
+      "Tư tưởng Hồ Chí Minh là sự kế thừa và phát triển các giá trị truyền thống dân tộc, tiếp thu tinh hoa văn hóa nhân loại.",
+      "Tư tưởng Hồ Chí Minh là hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam.",
+      "Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng sáng tạo chủ nghĩa Mác - Lênin vào điều kiện cụ thể nước ta.",
+      "Tư tưởng Hồ Chí Minh là tài sản tinh thần vô cùng to lớn và quý giá của Đảng và dân tộc."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Theo Hồ Chí Minh, điều kiện đầu tiên để bảo đảm độc lập dân tộc gắn liền với chủ nghĩa xã hội ở Việt Nam là gì ?",
+    "options": [
+      "Phải bảo đảm vai trò lãnh đạo tuyệt đối của đảng cộng sản.",
+      "Phải đoàn kết, gắn bó chặt chẽ với cách mạng thế giới.",
+      "Phải củng cố và tăng cường khối đại đoàn kết dân tộc mà nền tảng là khối liên minh công - nông.",
+      "Phải thực hiện phương châm dần dần, thận trọng từng bước thực hiện tốt các mục tiêu của từng thời kỳ cách mạng."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Yếu tố nào là điều kiện thuận lợi để cho chủ nghĩa Mác - Lênin xâm nhập, truyền bá vào nước ta ?",
+    "options": [
+      "Hồ Chí Minh trở về Trung Quốc và thực hiện phong trào vô sản hoá.",
+      "Việt Nam là văn hoá duy tình, phù hợp cho sự phát triển chủ nghĩa xã hội.",
+      "Sự phân hoá sâu sắc trong nội bộ giai cấp nông dân thành trung, bần và cố nông.",
+      "Sự phát triển của phong trào công nhân và phong trào yêu nước Việt Nam."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "“Đuổi hổ cửa trước, rước beo cửa sau”. Đây là nhận định của Hồ Chí Minh đối với phong trào yêu nước nào ở Việt Nam diễn ra vào đầu thế kỷ XX?",
+    "options": [
+      "Phong trào Đông Kinh Nghĩa Thục",
+      "Cuộc khởi nghĩa nông dân Yên Thế",
+      "Phong trào Cần Vương",
+      "Phong trào Đông Du"
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Trong nguyên tắc lấy chủ nghĩa Mác - Lênin làm nền tảng tư tưởng và kim chỉ nam cho hành động, Hồ Chí Minh có lưu ý gì đối với Đảng ta ?",
+    "options": [
+      "Phải luôn sáng tạo, vận dụng cho phù hợp với điều kiện cụ thể, không được phép giáo điều.",
+      "Phải trung thành tuyệt đối và vận dụng đúng tinh thần phương pháp luận của lý luận, tránh giáo điều.",
+      "Phải trung thành tuyệt đối và vận dụng đúng tinh thần phương pháp luận của lý luận maxit - leninit.",
+      "Phải luôn sáng tạo và không được phép giáo điều."
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Nội dung cốt lõi trong tư tưởng Hồ Chí Minh là gì ?",
+    "options": [
+      "Chủ nghĩa xã hội – Chủ nghĩa Cộng sản.",
+      "Độc lập dân tộc gắn liền với chủ nghĩa xã hội.",
+      "Độc lập dân tộc.",
+      "Dân chủ và chủ nghĩa xã hội."
+    ],
+    "answer": 1
+  },
+  {
+    "question": "Khái niệm “Tư tưởng Hồ Chí Minh” được hiểu như thế nào ?",
+    "options": [
+      "Là một hệ thống quan điểm, quan niệm, luận điểm đại biểu cho ý chí, nguyện vọng của một giai cấp, một dân tộc",
+      "Là sự phản ánh hiện thực trong ý thức, là biểu hiện quan hệ của con người với thế giới xung quanh.",
+      "Là tư tưởng của một cá nhân",
+      "Là tư tưởng của một lãnh tụ"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "Hồ Chí Minh lưu ý cán bộ, đảng viên phải đặc biệt phòng, chống giặc nội xâm. Giặc nội xâm là:",
+    "options": [
+      "Bệnh chủ quan, bệnh hình thức.",
+      "Bệnh thiếu kỷ luật, bệnh hủ hóa.",
+      "Tư túng, kiêu ngao.",
+      "Tham ô, lãng phí, quan liêu."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Tư duy về cách mạng dân tộc dân chủ là cơ sở để tiến tới cách mạng xã hội chủ nghĩa của Hồ Chí Minh được phản ánh qua phát biểu nào dưới đây ?",
+    "options": [
+      "Muốn cứu nước và giải phóng dân tộc, không có con đường nào khác con đường cách mạng vô sản.",
+      "Kết hợp sức mạnh dân tộc với sức mạnh thời đại.",
+      "Dân tộc, dân chủ và chủ nghĩa xã hội đó là con đường mà Việt Nam phải thực hiên.",
+      "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Theo Hồ Chí Minh, về cơ bản có hai con đường phát triển lên chủ nghĩa xã hội. Đó là con đường đi thẳng lên chủ nghĩa xã hội và con đường nào nữa?",
+    "options": [
+      "Con đường quá độ trực tiếp lên chủ nghĩa xã hội.",
+      "Con đường quá độ xã hội tư bản đi lên chủ nghĩa xã hội.",
+      "Con đường quá độ chủ nghĩa tư bản đi lên chủ nghĩa xã hội.",
+      "Con đường phải kinh qua chế độ dân chủ mới."
+    ],
+    "answer": 3
+  },
+  {
+    "question": "Trong những tiền đề lý luận hình thành tư tưởng Hồ Chí Minh, tiền đề nào quyết định bản chất cách mạng và khoa học của tư tưởng Hồ Chí Minh?",
+    "options": [
+      "Tinh hoa văn hoá nhân loại.",
+      "Chủ nghĩa Mác - Lênin.",
+      "Sự ra đời Quốc tế cộng sản.",
+      "Tinh hoa văn hoá dân tộc."
+    ],
+    "answer": 1
+  }
+];
+
+        const container = document.getElementById('quiz-container');
+
+        questions.forEach((q, i) => {
+            const div = document.createElement('div');
+            div.className = 'question-container';
+            div.innerHTML = `
+                <div class="question">${i + 1}. ${q.question}</div>
+                ${q.options.map((opt, idx) => `
+                    <div class="answer">
+                        <input type="radio" name="q${i}" id="q${i}a${idx}" value="${idx}">
+                        <label for="q${i}a${idx}">${String.fromCharCode(97 + idx)}. ${opt}</label>
+                    </div>
+                `).join('')}
+                <button class="btn" onclick="checkAnswer(${i}, ${q.answer})">Kiểm tra</button>
+                <div id="result${i}"></div>
+            `;
+            container.appendChild(div);
+        });
+
+        function checkAnswer(qIndex, correctIndex) {
+            const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+            const resultDiv = document.getElementById(`result${qIndex}`);
+            if (!selected) {
+                resultDiv.innerHTML = "<span class='incorrect'>Vui lòng chọn một đáp án.</span>";
+                return;
+            }
+            if (parseInt(selected.value) === correctIndex) {
+                resultDiv.innerHTML = "<span class='correct'>✅ Đúng rồi!</span>";
+            } else {
+                resultDiv.innerHTML = "<span class='incorrect'>❌ Sai! Đáp án đúng là: " + String.fromCharCode(97 + correctIndex) + ".</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>

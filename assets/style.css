@@ -1,0 +1,98 @@
+body {
+  text-align: center;
+  background: #ffe6f0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.title {
+  color: #e91e63;
+  margin-top: 40px;
+  font-size: 2em;
+}
+
+.cake {
+  position: relative;
+  width: 200px;
+  margin: 40px auto;
+  height: 200px;
+}
+
+.layer {
+  width: 100%;
+  height: 50px;
+  background: #f44336;
+  margin: 5px auto;
+  border-radius: 10px;
+  transition: transform 1s ease-in-out;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #fff,
+    #fff 10px,
+    #f44336 10px,
+    #f44336 20px
+  );
+}
+
+/* Các lớp bánh */
+.layer1 {
+  position: absolute;
+  top: 0;
+}
+.layer2 {
+  position: absolute;
+  top: 60px;
+  width: 140px;
+  left: 30px;
+}
+.layer3 {
+  position: absolute;
+  top: 120px;
+  width: 80px;
+  left: 60px;
+}
+
+/* Tách bánh */
+.split-left {
+  transform: translateX(-120%);
+}
+.split-right {
+  transform: translateX(120%);
+}
+
+/* Hộp ảnh */
+.photo-box {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.3);
+  width: 100px;
+  height: 100px;
+  background: #00c3ff;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: 2;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nút */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background-color: #e91e63;
+}
